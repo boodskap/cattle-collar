@@ -47,7 +47,7 @@ The unit is 112 × 60 × 42 mm and weighs about 275 g, calculated. With the stra
 
 ## Parts and cost
 
-One collar costs about **₹2,500** in electronics, plus about ₹700 for the case and the strap, before delivery. The circuit board and its small parts come on top. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves up to 32 sensors. Prices were seen in December 2026, and those marked "est." are estimates.
+One collar costs about **₹2,500** in electronics, plus about ₹700 for the case and the strap, before delivery. The circuit board and its small parts come on top. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves up to 64 sensors. Prices were seen in December 2026, and those marked "est." are estimates.
 
 | Part | Qty | About ₹ |
 |---|---|---|
@@ -142,11 +142,9 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 
 1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
 2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0**.
-3. Change the 16 numbers of `LINK_KEY` in [`config.h`](firmware/cattle_collar/config.h) to the ones in your receiver. The key in this repository is public, so anybody could pose as your sensor with it. Do not publish yours. This prints a new one, if you have Python:
-   ```sh
-   python3 -c "import secrets; print(', '.join('0x%02X' % b for b in secrets.token_bytes(16)))"
-   ```
-4. Open `firmware/cattle_collar`, choose **Seeed XIAO nRF52840 Sense**, and upload. If the port does not appear, press the reset button twice quickly.
+3. Open `firmware/cattle_collar`, choose **Seeed XIAO nRF52840 Sense**, and upload. If the port does not appear, press the reset button twice quickly.
+
+**Then give it the key of your home.** Until then it speaks with a key that is published in this repository, so anybody could pose as your sensor. On the receiver's page, open **Add a sensor** and press **Show the line**. With the sensor on USB, open the Serial Monitor, with line ending "New Line", send that line, and close the Serial Monitor again. You can do this now, before you close the case.
 
 The green light blinks once when the radio works. Five red blinks mean that the radio was not found. The receiver needs the version from 26 December 2026 or later to know this sensor.
 
