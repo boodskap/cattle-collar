@@ -54,7 +54,7 @@ One collar costs about **₹2,500** in electronics, plus about ₹700 for the ca
 | **Electronics** | | **2,500** |
 | Seeed XIAO nRF52840 **Sense** ([DigiKey India](https://www.digikey.in/en/products/detail/seeed-technology-co-ltd/102010469/16652896)) | 1 | 1,490 |
 | Seeed Wio-SX1262 for XIAO, LoRa radio ([Evelta](https://evelta.com/wio-sx1262-lora-module-for-xiao-seeed-studio)) | 1 | 617 |
-| LiPo cell 103450, 3.7 V 1800 mAh, with protection board ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 1 | 339 |
+| LiPo cell 103450, 3.7 V 1800 mAh, with protection board, at most 50.5 mm long over everything ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 1 | 339 |
 | JST plug and socket with wires, 2-pin ([Probots](https://probots.co.in/jst-sm-2-pin-connector-pair-15cm-wire.html)) | 1 | 39 |
 | **Case and collar** | | **700 (est.)** |
 | ASA filament, about 210 g, and TPU filament, about 6 g | | 350 |
@@ -64,6 +64,8 @@ One collar costs about **₹2,500** in electronics, plus about ₹700 for the ca
 | Welded steel D-ring, 40 mm | 2 | 40 |
 | Nylon cable ties, 4.8 mm wide, rated 22 kg (50 lb) | 1, and spares | 10 |
 | Flat flexible 865 MHz antenna, soft foam, double-sided tape, heat-shrink | | 170 |
+
+> **The battery cell's length:** ask the shop for it or measure it before you buy several: many are 51 to 54 mm and do not fit. Never press, bend or fold a cell to make it fit. If yours is longer, take type 103048 (48 x 30 x 10 mm, about 1500 mAh) or 103040 (40 x 30 x 10 mm, 1200 mAh), also with a protection board. The battery then lasts about a sixth or a third less. Fill the space that is left with soft foam, so that the cell cannot slide.
 
 - **It must be the Sense version.** The plain XIAO nRF52840 has no accelerometer.
 - The pages of the two radio boards could not be opened again for this product. Their prices are from other products of this family, seen this month. Check the stock.
