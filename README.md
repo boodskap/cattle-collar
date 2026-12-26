@@ -10,8 +10,11 @@ A battery unit on a neck strap that tells you how active a cow or buffalo was in
 
 > [!IMPORTANT]
 > **It does not detect illness, heat or calving, and it replaces neither a vet nor a daily look at the herd.** It only says how much the neck moved. No news does not mean that an animal is well.
+
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
 >
-> It is a proof of concept that a company can take further. The program compiles and its logic is tested on a computer with made-up movements. **Nothing has been printed, wired or worn by an animal yet,** and all its limits are guesses. Have someone qualified check the design and the wiring, and ask a vet before you put it on an animal.
+> All its limits are guesses so far. Ask a vet before you put it on an animal.
 
 ## What it does
 
