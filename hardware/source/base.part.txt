@@ -1,0 +1,32 @@
+partdown 3
+part "Base" {
+  use shell = part("shell.part")
+  use gasket = part("gasket.part")
+  material "ASA"
+  color "#ece9e1"
+  made by print(walls: 6, infill: 100)
+  or made by print(walls: 6, infill: 100), material "PETG", warning "Not tested, and sunlight ages it"
+  param thick = 5.4 mm in 3.4..6 mm "Thickness"
+  let floor_z = -gasket.thick
+  let board_z = floor_z + 2.5 mm
+  let board_holes = [[11.1 mm, -10.5 mm], [41.1 mm, -10.5 mm]]
+
+  // Closes the shell. The strap runs under it, between this plate and the clamp
+  sketch plate_plan on xy(floor_z) { outline = rect(2 * shell.x1, 2 * shell.y1, corner: 7 mm) }
+  plate = extrude(plate_plan, thick, down: true)
+  // The circuit board stands on two posts with M2 x 5 mm screws and on a low wall at its USB end
+  sketch post_plan on plate.start {
+    posts = repeat(circle(d: 5.4 mm), at: board_holes)
+    rest = rect(4 mm, 1.8 mm, center: [28.3 mm, 16.2 mm])
+  }
+  posts = extrude(post_plan, 2.5 mm)
+  sketch pilot_plan on xy(board_z) { pilots = repeat(circle(d: 1.6 mm), at: board_holes) }
+  pilots = cut(pilot_plan, depth: 4.6 mm)
+
+  screw_holes = hole(plate.end, at: shell.screw_points, d: 3.3 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame battery_at = place(origin: [-20.5 mm, 0, floor_z + 0.4 mm], z: [0, 0, 1])
+  frame board_at = place(origin: [0, 0, board_z], z: [0, 0, 1])
+  frame print_bed = place(plate.end, at: [0, 0])
+}

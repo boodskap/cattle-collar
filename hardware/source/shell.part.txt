@@ -1,0 +1,65 @@
+partdown 3
+part "Shell" {
+  // why: sunlight, and a cow that leans or lies on it
+  material "ASA"
+  color "#2f7fb8"
+  made by print(walls: 6, infill: 100)
+  or made by print(walls: 6, infill: 100), material "PETG", warning "Not tested, and sunlight ages it"
+
+  param in_l = 92 mm in 90..110 mm "Length inside, along the strap"
+  param in_w = 36 mm in 36..44 mm "Width inside"
+  param in_h = 18 mm in 17.5..24 mm "Height inside"
+  param roof = 5.5 mm in 3..7 mm "Roof"
+  param end_wall = 10 mm in 8..14 mm "End walls at the rim, with the screws inside them"
+  param side = 12 mm in 11..14 mm "Side walls, with the screws inside them"
+  let x1 = in_l / 2 + end_wall
+  let y1 = in_w / 2 + side
+  let top_z = in_h + roof
+  let screw_x = in_l / 2 + 4 mm
+  let screw_y = in_w / 2 + 7 mm
+  let screw_points = [[screw_x, screw_y, 0], [0, screw_y, 0], [-screw_x, screw_y, 0], [-screw_x, -screw_y, 0], [0, -screw_y, 0], [screw_x, -screw_y, 0]]
+
+  // One closed cap over everything, with sloping ends, so that posts, rails and branches slide off
+  sketch side_view on xz { outline = polygon([[-x1, 0], [x1, 0], [x1, 5 mm], [x1 - 6 mm, top_z - 4.5 mm], [x1 - 10.5 mm, top_z], [10.5 mm - x1, top_z], [6 mm - x1, top_z - 4.5 mm], [-x1, 5 mm]]) }
+  skin = extrude(side_view, 2 * y1, both: true)
+  // Round corners, nothing pointed
+  round_ends = fillet(edges(skin.left + skin.right, skin.start + skin.end), 7 mm)
+  crown = chamfer(edges(skin.top, skin.start + skin.end), 4 mm)
+
+  // Room for the electronics, open toward the neck and closed by the base
+  sketch room_plan on xy(in_h) { room = rect(in_l, in_w, corner: 2 mm) }
+  room = cut(room_plan, depth: in_h)
+  // Strong corner where the walls meet the roof
+  roof_corner = chamfer(edges(room.start, room.walls), 3 mm)
+
+  // Inner wall between the battery and the boards. It holds the roof and both long walls
+  sketch divider_plan on yz(4.9 mm) {
+    wall_shape = rect(in_w + 1 mm, in_h + 0.5 mm, center: [0, (in_h + 0.5 mm) / 2])
+    // The battery's wires go through here
+    gate = rect(9 mm, 14 mm, center: [-12.5 mm, 0], corner: 4 mm)
+    outline = wall_shape - gate
+  }
+  divider = extrude(divider_plan, 2.4 mm)
+
+  // The base screws go in here
+  pilots = hole(skin.bottom, at: screw_points, d: 2.5 mm, depth: 15 mm)
+
+  // Opening for a USB-C plug, and a recess that hides the rubber plug from teeth
+  // rough: measure your radio boards, the height of the socket differs with the pins
+  param usb_z = 8.2 mm in 7.5..9.5 mm "USB opening, height above the rim"
+  let usb_x = 16.8 mm
+  let plug_shape = formula(g, is: rect(16 mm + 2 * g, 11.6 mm + 2 * g, center: [-usb_x, usb_z], corner: 3 mm) + rect(6 mm + 2 * g, 5 mm + 2 * g, center: [8.5 mm - usb_x, usb_z], corner: 1.5 mm) + slot(from: [-usb_x, usb_z], to: [-usb_x - 13 mm, usb_z], width: 5 mm + 2 * g))
+  sketch recess_plan on skin.back { recess = plug_shape(0.25 mm) }
+  plug_recess = cut(recess_plan, depth: 1.5 mm)
+  sketch usb_plan on skin.back { opening = rect(13 mm, 9 mm, center: [-usb_x, usb_z], corner: 2 mm) }
+  usb_opening = cut(usb_plan, depth: side + 0.5 mm)
+  // Blind seat for the peg that keeps the plug from getting lost
+  sketch peg_plan on skin.back { seat = circle(d: 3.2 mm, center: [-usb_x - 13 mm, usb_z]) }
+  peg_seat = cut(peg_plan, depth: 4 mm)
+  // Room for a fingernail behind the plug's tab
+  sketch nail_plan on skin.back { nail = rect(4 mm, 4 mm, center: [10 mm - usb_x, usb_z], corner: 1 mm) }
+  nail_notch = cut(nail_plan, depth: 2.5 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(skin.top, at: [0, 0])
+}

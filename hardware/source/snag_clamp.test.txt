@@ -1,0 +1,88 @@
+{
+ "title": "Snag, on the clamp",
+ "format": "5.159",
+ "target": 2,
+ "body": "clamp",
+ "inputs": [
+  "clamp.plate_t",
+  "clamp.strap_t",
+  "clamp.strap_w"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d16etxtr2166136261;axis=z;parts=0bapn,2,0 4q21q,1,0 6rznd,1,0 7n5jg,1,0 czyni,6,6 ojxsz,1,1 p1bpw,1,1 popsp,1,0 pqqrd,1,0 qecxl,1,0 stak5,1,0 tcn2z,1,0 uowrw,1,0 zco49,1,0;czyni:contact=-56,56,-52.8,-52.8,-2.8,-2.8,47.2,47.2,-47.2,-47.2,2.8,2.8,52.8,52.8 -30,30,-27.8,-27.8,-27.8,22.2,22.2,22.2,-22.2,-22.2,-22.2,27.8,27.8,27.8 -18.6,-6.6,-17.8,-17.8,-17.8,-17.8,-17.8,-17.8,-6.6,-6.6,-6.6,-6.6,-6.6,-6.6;ojxsz:contact=-56,56,-56,56 -30,30,-30,30 -18.6,-6.6,-6.6,-6.6;p1bpw:contact=-56,56,-56,56 -30,30,-20,20 -18.6,-6.6,-8.2,-6.6;czyni:material=304 stainless;clamp.plate_t @ clamp.plate_t:mm1:10 @ clamp.plate_t=10;clamp.strap_t @ clamp.strap_t:mm1:2 @ clamp.strap_t=2;clamp.strap_w @ clamp.strap_w:mm1:41.5 @ clamp.strap_w=41.5;p1bpw:layout=8800,0,0,0,-7.4,112,60,12;#=1xn58e3",
+  "touches": "0=1;0:czyni=1;1=1;1:czyni=1;2=1;2:czyni=1;3=1;3:czyni=1;4=1;4:czyni=1;5=1;5:czyni=1;6=1;6:p1bpw=1;7=1;7:p1bpw=1",
+  "strength": "formed=",
+  "answer": "source=d16etxtr2166136261;axis=z;solid=4167794408;strength=1766528420;up=[0,0,1];asked=2516731509;seconds=36"
+ },
+ "partBox": [
+  [-56,-30,-18.6],
+  [56,30,-6.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Screw head 1",
+   "faces": [
+    "screw_holes flat [0,0,-1] from [46.8,21.8,-15.6] to [53.2,28.2,-15.6] 0t7z-f1jl-57-v0g5-0s3v-@yrt6"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Screw head 2",
+   "faces": [
+    "screw_holes flat [0,0,-1] from [-3.2,21.8,-15.6] to [3.2,28.2,-15.6] 0t7z-tmgn-57-x7u7-zfnm-@3kcz"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Screw head 3",
+   "faces": [
+    "screw_holes flat [0,0,-1] from [-53.19,21.81,-15.6] to [-46.81,28.19,-15.6] 0t7z-rn25-58-y1pi-0s3v-@riwo"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Screw head 4",
+   "faces": [
+    "screw_holes flat [0,0,-1] from [-53.2,-28.2,-15.6] to [-46.8,-21.8,-15.6] 0t7z-kip0-57-zfnm-x7u7-@iqgp"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Screw head 5",
+   "faces": [
+    "screw_holes flat [0,0,-1] from [-3.2,-28.2,-15.6] to [3.2,-21.8,-15.6] 0t7z-c87e-57-y1pi-0s3v-@rm1q"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Screw head 6",
+   "faces": [
+    "screw_holes flat [0,0,-1] from [46.81,-28.19,-15.6] to [53.19,-21.81,-15.6] 0t7z-742g-58-uv8m-zfnm-@sqp3"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Strap right",
+   "faces": [
+    "ribs flat [0,0,1] from [39.4,-20.75,-8.2] to [40.6,20.75,-8.2] 0t7z-6prf-100-9vf3-igp9-@zf0k"
+   ],
+   "force": [0,0,"-350 N"],
+   "supports": false
+  },
+  {
+   "name": "Strap left",
+   "faces": [
+    "ribs flat [0,0,1] from [-40.6,-20.75,-8.2] to [-39.4,20.75,-8.2] 0t7z-k4dz-100-8aeq-igp9-@zf0k"
+   ],
+   "force": [0,0,"-350 N"],
+   "supports": false
+  }
+ ]
+}

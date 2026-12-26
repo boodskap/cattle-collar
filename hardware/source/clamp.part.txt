@@ -1,0 +1,32 @@
+partdown 3
+part "Strap clamp" {
+  use shell = part("shell.part")
+  use gasket = part("gasket.part")
+  use base = part("base.part")
+  material "ASA"
+  color "#ece9e1"
+  made by print(walls: 6, infill: 100)
+  or made by print(walls: 6, infill: 100), material "PETG", warning "Not tested"
+  param strap_w = 41.5 mm in 31..42 mm "Channel width: strap plus 1.5 mm"
+  param strap_t = 2 mm in 1.2..3.2 mm "Channel depth: strap thickness minus 0.4 mm"
+  param plate_t = 10 mm in 6..12 mm "Plate toward the neck"
+  let seat_z = -gasket.thick - base.thick
+  let height = strap_t + plate_t
+  // why: the strap runs straight through, so the collar's pull never goes into the plastic
+  sketch plate_plan on xy(seat_z) { outline = rect(2 * shell.x1, 2 * shell.y1, corner: 7 mm) }
+  plate = extrude(plate_plan, height, down: true)
+  // Rounded toward the neck, so that nothing presses into the skin
+  neck_edge = chamfer(edges(plate.end, plate.sides), 3 mm)
+  // The strap runs through here
+  sketch channel_plan on plate.start { channel = rect(200 mm, strap_w) }
+  channel = cut(channel_plan, depth: strap_t)
+  // Low ribs bite into the strap and keep the case from sliding along it
+  sketch rib_plan on channel.floor { ribs = repeat(rect(1.2 mm, strap_w), at: [[-40 mm, 0], [-20 mm, 0], [0, 0], [20 mm, 0], [40 mm, 0]]) }
+  ribs = extrude(rib_plan, 0.4 mm)
+  // Screw heads lie deep, away from the hair
+  screw_holes = hole(plate.end, at: shell.screw_points, d: 3.3 mm, counterbore_d: 6.4 mm, counterbore_depth: 3 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screw_places = place(screw_holes.counterbore_floor, at: shell.screw_points)
+  // why: standing on its end, so that the layers do not lie where the screw heads pull. Flat on the bed it holds only half as much
+  frame print_bed = place(plate.left, at: [0, 0])
+}

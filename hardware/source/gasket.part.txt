@@ -1,0 +1,19 @@
+partdown 3
+part "Seal" {
+  use shell = part("shell.part")
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#2b2f33"
+  made by print(walls: 4, infill: 100)
+  or made by cut, material "Silicone rubber" (density: 1150 kg/m3)
+  param thick = 1.2 mm in 0.8..2 mm "Thickness"
+  // Flat rubber frame around the room and around every screw
+  sketch plan on xy {
+    outer = rect(2 * shell.x1 - 1.4 mm, 2 * shell.y1 - 1.4 mm, corner: 6.3 mm)
+    inner = rect(shell.in_l + 0.6 mm, shell.in_w + 0.6 mm, corner: 2 mm)
+    sheet = outer - inner
+  }
+  sheet = extrude(plan, thick, down: true)
+  screw_holes = hole(sheet.start, at: shell.screw_points, d: 3 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(sheet.end, at: [0, 0])
+}

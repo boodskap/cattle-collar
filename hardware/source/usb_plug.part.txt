@@ -1,0 +1,27 @@
+partdown 3
+part "USB plug" {
+  use shell = part("shell.part")
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#e8a33d"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "TPU"
+  let u = shell.usb_x
+  let v = shell.usb_z
+  // Flush lid with a tab to pull at, and a thin neck that works as a hinge
+  sketch flange_plan on xz(1.2 mm - shell.y1) {
+    lid = rect(16 mm, 11.6 mm, center: [u, v], corner: 3 mm)
+    tab = rect(6 mm, 5 mm, center: [u - 8.5 mm, v], corner: 1.5 mm)
+    neck = slot(from: [u, v], to: [u + 13 mm, v], width: 5 mm)
+    outline = lid + tab + neck
+  }
+  flange = extrude(flange_plan, 1.2 mm, down: true)
+  // Peg that is glued into the shell, so the plug stays with the collar
+  sketch peg_plan on xz(1.2 mm - shell.y1) { peg = circle(d: 3 mm, center: [u + 13 mm, v]) }
+  peg = extrude(peg_plan, 2.4 mm)
+  // Long body that grips the opening
+  sketch body_plan on xz(1.2 mm - shell.y1) { body = rect(12.9 mm, 8.9 mm, center: [u, v], corner: 2 mm) }
+  body = extrude(body_plan, 4.5 mm)
+  lead_in = chamfer(edges(body.end, body.sides), 0.6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(flange.end, at: [0, 0])
+}

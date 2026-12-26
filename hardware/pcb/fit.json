@@ -1,0 +1,12 @@
+{
+ "case": "../cattle_collar.step",
+ "z": 1.3,
+ "ignore": [
+  "Circuit board",
+  "Battery socket",
+  "XIAO nRF52840 Sense",
+  "USB socket and shield",
+  "LoRa board",
+  "Radio module and button"
+ ]
+}

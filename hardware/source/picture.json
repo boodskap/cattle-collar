@@ -1,0 +1,215 @@
+{
+ "model": "model.json",
+ "out": ".",
+ "hide": [],
+ "looks": {
+  "shell": "blue",
+  "gasket": "rubber",
+  "usb_plug": "rubber",
+  "battery": "lipo",
+  "strap": "orange",
+  "circuit_board": "pcb",
+  "xiao": "black",
+  "lora_board": "black",
+  "xiao_metal": "steel",
+  "lora_metal": "steel",
+  "board_plug": "cream",
+  "board_screws": "steel",
+  "case_screws": "steel"
+ },
+ "cutaway": {
+  "hide": [
+   "board_screws",
+   "board_plug"
+  ],
+  "cut": [
+   "shell",
+   "gasket",
+   "base",
+   "clamp",
+   "strap",
+   "case_screws",
+   "neck",
+   "hair"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": -13,
+   "remove": "-"
+  },
+  "turn": {
+   "y": 180
+  },
+  "view": [
+   0.25,
+   -1,
+   -0.12
+  ],
+  "scene": [
+   {
+    "name": "hair",
+    "box": [
+     176,
+     80,
+     3
+    ],
+    "at": [
+     0,
+     0,
+     -20.1
+    ],
+    "look": "#5b3b26"
+   },
+   {
+    "name": "neck",
+    "box": [
+     176,
+     80,
+     16
+    ],
+    "at": [
+     0,
+     0,
+     -29.6
+    ],
+    "look": "#c98f78"
+   }
+  ],
+  "labels": {
+   "shell": [
+    "Shell",
+    "faces the ground"
+   ],
+   "battery": [
+    "LiPo battery",
+    "charges by USB-C"
+   ],
+   "strap": [
+    "Webbing strap",
+    "runs straight through"
+   ],
+   "clamp": [
+    "Strap clamp",
+    "smooth toward the skin"
+   ],
+   "circuit_board": [
+    "Circuit board",
+    "joins the parts"
+   ],
+   "xiao": [
+    "XIAO Sense",
+    "feels the cow move"
+   ],
+   "lora_board": [
+    "LoRa radio",
+    "sends the readings"
+   ],
+   "base": [
+    "Base",
+    "closes the shell"
+   ],
+   "neck": [
+    "The cow's neck",
+    "drawn flat here"
+   ]
+  }
+ },
+ "exploded": {
+  "hide": [],
+  "rows": [
+   [
+    "shell",
+    "usb_plug"
+   ],
+   [
+    "battery",
+    "circuit_board",
+    "xiao",
+    "xiao_metal",
+    "lora_board",
+    "lora_metal",
+    "board_plug"
+   ],
+   [
+    "board_screws"
+   ],
+   [
+    "gasket"
+   ],
+   [
+    "base"
+   ],
+   [
+    "strap"
+   ],
+   [
+    "clamp"
+   ],
+   [
+    "case_screws"
+   ]
+  ],
+  "shift": {
+   "usb_plug": [
+    70,
+    -30,
+    0
+   ]
+  },
+  "view": [
+   0.45,
+   -1,
+   0.55
+  ],
+  "labels": {
+   "shell": [
+    "Shell",
+    "printed in ASA, solid"
+   ],
+   "usb_plug": [
+    "USB plug",
+    "printed in TPU"
+   ],
+   "battery": [
+    "LiPo battery",
+    "1800 mAh, protected"
+   ],
+   "circuit_board": [
+    "Circuit board",
+    "from the KiCad files"
+   ],
+   "xiao": [
+    "XIAO Sense",
+    "nRF52840, feels movement"
+   ],
+   "lora_board": [
+    "Wio-SX1262",
+    "LoRa radio, 865 MHz"
+   ],
+   "board_screws": [
+    "Two board screws",
+    "M2 × 5 mm"
+   ],
+   "gasket": [
+    "Seal",
+    "printed in TPU"
+   ],
+   "base": [
+    "Base",
+    "printed in ASA"
+   ],
+   "strap": [
+    "Collar strap",
+    "40 mm nylon webbing"
+   ],
+   "clamp": [
+    "Strap clamp",
+    "printed in ASA, on its end"
+   ],
+   "case_screws": [
+    "Six case screws",
+    "M3 × 30 mm"
+   ]
+  }
+ }
+}

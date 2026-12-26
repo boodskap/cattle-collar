@@ -1,0 +1,17 @@
+partdown 3
+part "Collar strap" {
+  use gasket = part("gasket.part")
+  use base = part("base.part")
+  bought
+  designation "40 mm nylon webbing, 2.4 mm thick"
+  mass 90 g
+  color "#e07a3f"
+  // rough: a short piece of the strap. The real one closes around the neck with a buckle and a weak link
+  param length = 220 mm in 120..400 mm "Length shown"
+  param width = 40 mm in 30..41 mm "Width"
+  // rough: pressed flat by the clamp, as shown. Measure yours
+  param thick = 1.6 mm in 0.8..3 mm "Thickness between the ribs and the base"
+  sketch plan on xy(-gasket.thick - base.thick) { band = rect(length, width) }
+  band = extrude(plan, thick, down: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
